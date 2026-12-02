@@ -87,10 +87,10 @@ export default function Home() {
       </header>
 
       <main id="top">
-        <section className="hero">
+        <section className="hero refreshHero"><img className="refreshHeroPhoto" src="/images/refresh-hero.jpg" alt="餐茶の店舗写真" width="1128" height="1451" fetchPriority="high" />
           <div className="heroText">
             <p className="eyebrow">SANGENJAYA · TOKYO</p>
-            <h1><span>あて巻きと茶割</span>餐茶</h1>
+            <h1><small>あて巻きと茶割</small>餐茶<small>SANCHA</small></h1>
             <p className="reading">さんちゃ — SANCHA</p>
             <p className="lead">寿司を肴に、茶を点てる。<br />三軒茶屋の和食居酒屋。</p>
             <div className="actions"><External className="button dark" href={hotpepper}>空席を確認</External><External className="button line" href={map}>Google Maps</External></div>
@@ -108,7 +108,7 @@ export default function Home() {
             <p>あて巻きは約10種類。壱岐牛のたたきと卵黄ソース巻き、炙りサーモンといくら巻きなど、魚介や肉を組み合わせた巻き寿司を酒の肴として味わえます。茶葉を選んで自分で点てるお茶割りと、複数銘柄の日本酒も餐茶ならではの構成です。</p>
             <ul className="chips"><li>三軒茶屋駅 徒歩5分</li><li>あて巻き 約10種類</li><li>お造り・海鮮料理</li><li>お茶割り・日本酒</li></ul>
           </div>
-        </section>
+        </section><figure className="refreshPhotoBand"><img src="/images/refresh-detail.jpg" alt="餐茶の料理・店内写真" width="1108" height="1477" loading="lazy" /><figcaption>餐茶</figcaption></figure>
 
         <section className="menuSection" id="menu">
           <p className="sectionLabel">02 — FOOD &amp; DRINK</p>
@@ -141,11 +141,6 @@ export default function Home() {
           <div className="mapGraphic" aria-hidden="true"><span className="station">三軒茶屋駅</span><i></i><span className="shop">餐茶</span><p>SANGENJAYA<br />SETAGAYA · TOKYO</p></div>
         </section>
 
-        <section className="faq" id="faq">
-          <p className="sectionLabel">05 — FAQ</p><h2>よくあるご質問</h2>
-          {faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}
-        </section>
-
         <section className="english" id="english">
           <p className="sectionLabel">06 — ENGLISH GUIDE</p>
           <div className="englishGrid">
@@ -161,6 +156,11 @@ export default function Home() {
               <div><dt>MAP</dt><dd><External href={map}>Open Google Maps</External></dd></div>
             </dl>
           </div>
+        </section>
+
+        <section className="faq" id="faq">
+          <p className="sectionLabel">05 — FAQ</p><h2>よくあるご質問</h2>
+          {faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}
         </section>
 
         <section className="keywords">
