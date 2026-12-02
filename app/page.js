@@ -27,7 +27,7 @@ const faqs = [
 ];
 
 const jpPlaces = ['三軒茶屋','三茶','三軒茶屋駅','栄通り','太子堂','西太子堂','若林','池尻大橋','駒沢大学','世田谷公園','茶沢通り','国道246号','世田谷区','東京'];
-const jpIntents = ['餐茶','さんちゃ','餐茶 予約','餐茶 営業時間','餐茶 電話番号','餐茶 アクセス','和食居酒屋','海鮮居酒屋','寿司居酒屋','あて巻き','あて巻き寿司','おつまみ寿司','海鮮料理','お造り','刺身','日本料理','創作和食','お茶割り','緑茶割り','日本酒','日本酒が飲める店','寿司と日本酒','海鮮と日本酒','ディナー','夜ごはん','ネット予約','駅近居酒屋','カウンターのある居酒屋','五島うどん','壱岐牛','サーモンいくら巻き'];
+const jpIntents = ["三軒茶屋 餐茶(さんちゃ)｜あて巻き寿司と海鮮の和食居酒屋",'さんちゃ','餐茶 予約','餐茶 営業時間','餐茶 電話番号','餐茶 アクセス','和食居酒屋','海鮮居酒屋','寿司居酒屋','あて巻き','あて巻き寿司','おつまみ寿司','海鮮料理','お造り','刺身','日本料理','創作和食','お茶割り','緑茶割り','日本酒','日本酒が飲める店','寿司と日本酒','海鮮と日本酒','ディナー','夜ごはん','ネット予約','駅近居酒屋','カウンターのある居酒屋','五島うどん','壱岐牛','サーモンいくら巻き'];
 const jpKeywords = jpPlaces.flatMap((place) => jpIntents.map((intent) => `${place} ${intent}`));
 const enPlaces = ['Sangenjaya','Sancha Tokyo','Sangenjaya Station','Taishido','Nishi-taishido','Ikejiri-ohashi','Komazawa-daigaku','Setagaya','Setagaya-ku Tokyo','Tokyo Japan'];
 const enIntents = ['Sancha restaurant','Sancha izakaya','Japanese izakaya','Japanese restaurant','atemaki sushi','sushi rolls','seafood izakaya','seafood restaurant','sashimi restaurant','Japanese food','Japanese dining','sushi and sake','seafood and sake','tea cocktail','green tea drink','sake bar','dinner restaurant','restaurant reservation','online booking','opening hours','address','phone number','access','near station','local dining','Goto udon','Iki beef','salmon ikura roll'];
@@ -37,7 +37,7 @@ const restaurantLd = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
   '@id': 'https://sancha-nine.vercel.app/#restaurant',
-  name: '餐茶',
+  name: "三軒茶屋 餐茶(さんちゃ)｜あて巻き寿司と海鮮の和食居酒屋",
   alternateName: ['餐茶（さんちゃ）', 'Sancha', 'Suncha'],
   description: '東京都世田谷区三軒茶屋の、あて巻き寿司、海鮮料理、お造り、お茶割り、日本酒を提供する和食居酒屋。',
   url: 'https://sancha-nine.vercel.app/',
@@ -81,7 +81,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <header className="nav">
-        <a className="brand" href="#top"><b>餐茶</b><span>さんちゃ</span></a>
+        <a className="brand google-store-brand" href="#top">{"三軒茶屋 餐茶(さんちゃ)｜あて巻き寿司と海鮮の和食居酒屋"}</a>
         <nav><a href="#about">特徴</a><a href="#menu">お品書き</a><a href="#info">店舗情報</a><a href="#access">アクセス</a><a href="#faq">FAQ</a><a href="#english">English</a></nav>
         <External className="navCta" href={hotpepper}>予約</External>
       </header>
@@ -90,7 +90,7 @@ export default function Home() {
         <section className="hero refreshHero"><img className="refreshHeroPhoto" src="/images/refresh-hero.jpg" alt="餐茶の店舗写真" width="1128" height="1451" fetchPriority="high" />
           <div className="heroText">
             <p className="eyebrow">SANGENJAYA · TOKYO</p>
-            <h1><small>あて巻きと茶割</small>餐茶<small>SANCHA</small></h1>
+            <h1 className="google-store-title">{"三軒茶屋 餐茶(さんちゃ)｜あて巻き寿司と海鮮の和食居酒屋"}</h1>
             <p className="reading">さんちゃ — SANCHA</p>
             <p className="lead">寿司を肴に、茶を点てる。<br />三軒茶屋の和食居酒屋。</p>
             <div className="actions"><External className="button dark" href={hotpepper}>空席を確認</External><External className="button line" href={map}>Google Maps</External></div>
@@ -108,7 +108,7 @@ export default function Home() {
             <p>あて巻きは約10種類。壱岐牛のたたきと卵黄ソース巻き、炙りサーモンといくら巻きなど、魚介や肉を組み合わせた巻き寿司を酒の肴として味わえます。茶葉を選んで自分で点てるお茶割りと、複数銘柄の日本酒も餐茶ならではの構成です。</p>
             <ul className="chips"><li>三軒茶屋駅 徒歩5分</li><li>あて巻き 約10種類</li><li>お造り・海鮮料理</li><li>お茶割り・日本酒</li></ul>
           </div>
-        </section><figure className="refreshPhotoBand"><img src="/images/refresh-detail.jpg" alt="餐茶の料理・店内写真" width="1108" height="1477" loading="lazy" /><figcaption>餐茶</figcaption></figure>
+        </section><figure className="refreshPhotoBand"><img src="/images/refresh-detail.jpg" alt="餐茶の料理・店内写真" width="1108" height="1477" loading="lazy" /><figcaption>{"三軒茶屋 餐茶(さんちゃ)｜あて巻き寿司と海鮮の和食居酒屋"}</figcaption></figure>
 
         <section className="menuSection" id="menu">
           <p className="sectionLabel">02 — FOOD &amp; DRINK</p>
@@ -120,7 +120,7 @@ export default function Home() {
         <section className="info" id="info">
           <p className="sectionLabel">03 — INFORMATION</p><h2>店舗基本情報</h2>
           <dl>
-            <div><dt>店名</dt><dd>餐茶（さんちゃ）</dd></div>
+            <div><dt>店名</dt><dd>{"三軒茶屋 餐茶(さんちゃ)｜あて巻き寿司と海鮮の和食居酒屋"}</dd></div>
             <div><dt>英語・ローマ字表記</dt><dd>Sancha / Suncha</dd></div>
             <div><dt>業態</dt><dd>居酒屋、海鮮、寿司、和食</dd></div>
             <div><dt>住所</dt><dd>〒154-0024 東京都世田谷区三軒茶屋1-35-1 三軒茶屋ゴールデンビル 1F 105</dd></div>
@@ -138,7 +138,7 @@ export default function Home() {
 
         <section className="access" id="access">
           <div><p className="sectionLabel">04 — ACCESS</p><h2>三軒茶屋駅から、<br />歩いて5分。</h2><address>〒154-0024<br />東京都世田谷区三軒茶屋1-35-1<br />三軒茶屋ゴールデンビル 1F 105</address><p>東急田園都市線・東急世田谷線「三軒茶屋駅」から徒歩5分、約238m。西太子堂駅、太子堂、栄通り、茶沢通りからもアクセスできる三軒茶屋一丁目にあります。</p><External className="button dark" href={map}>Google Mapsで開く</External></div>
-          <div className="mapGraphic" aria-hidden="true"><span className="station">三軒茶屋駅</span><i></i><span className="shop">餐茶</span><p>SANGENJAYA<br />SETAGAYA · TOKYO</p></div>
+          <div className="mapGraphic" aria-hidden="true"><span className="station">三軒茶屋駅</span><i></i><span className="shop">{"三軒茶屋 餐茶(さんちゃ)｜あて巻き寿司と海鮮の和食居酒屋"}</span><p>SANGENJAYA<br />SETAGAYA · TOKYO</p></div>
         </section>
 
         <section className="english" id="english">
@@ -174,7 +174,7 @@ export default function Home() {
       </main>
 
       <footer>
-        <a className="brand" href="#top"><b>餐茶</b><span>さんちゃ</span></a>
+        <a className="brand google-store-brand" href="#top">{"三軒茶屋 餐茶(さんちゃ)｜あて巻き寿司と海鮮の和食居酒屋"}</a>
         <p>〒154-0024 東京都世田谷区三軒茶屋1-35-1<br />三軒茶屋ゴールデンビル 1F 105<br /><a href="tel:0364532791">03-6453-2791</a></p>
         <p>Sancha — Atemaki Sushi<br />Japanese Izakaya in Sangenjaya</p>
       </footer>
