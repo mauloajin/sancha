@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/google1a30ff6d0bd4c0b4.html",
+      "destination": "/google-verification.txt"
+    }
+  ]
+}
